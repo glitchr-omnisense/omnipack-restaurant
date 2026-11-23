@@ -3,6 +3,27 @@
 All notable changes to omnibase/restaurant. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versions [Semantic Versioning](https://semver.org/).
 
+## [4.0.0]
+
+Doctrine is the site's choice: no Doctrine package is required (omnisense/omnibase 7.2, omnibridge/symfony 3.2,
+omnipack/marketplace 4.0).
+
+### Changed
+
+- `doctrine/orm` and `doctrine/doctrine-bundle` leave `require`; they stay in `require-dev` for the Doctrine half of
+  the suite. A site on Doctrine requires them itself, with `omnibridge/doctrine`; one on Eloquent requires
+  `omnibridge/eloquent`. `doctrine/collections` (the entities' collections, no ORM) is required;
+  `omnisense/omnibase` `^7.2`, `omnibridge/symfony` `^3.2`, `omnipack/marketplace` `^4.0`.
+- The UTC moments' columns name their type by its name, `'utc_datetime_immutable'`, in place of
+  `Base\Database\Type\UtcDateTimeImmutableType::NAME`: that class is omnibridge/doctrine's, and the entities could
+  not be described where it is not installed (Reservation, Order\Session, Order\Ticket, PlatformEvent).
+
+### Added
+
+- `tests/Kernel/WithoutDoctrineTest`: the bundle on `Base\Testing\PackageKernel` with Doctrine's namespaces absent,
+  the schema made by `omnibridge:schema:create`, a reservation written and read back, its `#[PreUpdate] touch()` run
+  on Eloquent (omnibridge/eloquent 2.2), and `Omnifood\Receiver` built without Doctrine's registry.
+
 ## [3.0.0]
 
 The bundle presumes no persistence: omnibridge/doctrine is suggested.

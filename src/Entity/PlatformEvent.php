@@ -3,7 +3,6 @@
 namespace Base\Restaurant\Entity;
 
 use Base\Database\Type\Utc;
-use Base\Database\Type\UtcDateTimeImmutableType;
 use Base\Mapping as ORM;
 
 /**
@@ -20,7 +19,7 @@ class PlatformEvent
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME)]
+    #[ORM\Column(type: 'utc_datetime_immutable')]
     private \DateTimeImmutable $receivedAt;
 
     public function __construct(

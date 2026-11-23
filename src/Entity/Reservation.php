@@ -5,7 +5,6 @@ namespace Base\Restaurant\Entity;
 use Base\Contract\Runtime;
 use Base\Database\Type\Utc;
 use Base\Service\ParameterBagInterface;
-use Base\Database\Type\UtcDateTimeImmutableType;
 use Base\Restaurant\Enum\ReservationStatus;
 use Base\Restaurant\Repository\ReservationRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -88,10 +87,10 @@ class Reservation
     #[ORM\Column(length: 8, nullable: true)]
     private ?string $locale = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME)]
+    #[ORM\Column(type: 'utc_datetime_immutable')]
     private \DateTimeImmutable $createdAt;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME)]
+    #[ORM\Column(type: 'utc_datetime_immutable')]
     private \DateTimeImmutable $updatedAt;
 
     public function __construct(?\DateTimeImmutable $startsAt = null, int $covers = 2, string $name = '')

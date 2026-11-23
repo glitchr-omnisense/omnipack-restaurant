@@ -6,12 +6,12 @@ order: 10
 # Installation
 
 ```sh
-composer require omnipack/restaurant          # needs omnisense/omnibase 7.0, omnipack/admin, omnipack/marketplace
+composer require omnipack/restaurant          # needs omnisense/omnibase 7.2, omnipack/admin, omnipack/marketplace 4
 composer require omnisense/omnifood omnifood/ubereats omnifood/thefork   # optional: the platforms
 ```
 
-The persistence bridge is the site's choice and is suggested, not required: `omnibridge/doctrine` (Doctrine ORM)
-or `omnibridge/eloquent`. The bundle names neither: the revision the pass watches grows on omnibase's neutral
+The persistence bridge is the site's choice and is suggested, not required: `omnibridge/doctrine` (Doctrine ORM:
+the site requires doctrine/orm and doctrine/doctrine-bundle itself, since 3.1) or `omnibridge/eloquent`. The bundle names neither: the revision the pass watches grows on omnibase's neutral
 lifecycle (`EntitySubscriber\Revisions`), a platform's repeated event is caught as the core's
 `UniqueConstraintViolation`.
 
@@ -38,7 +38,9 @@ dishes, set menus, sections, tickets) are routed by omnipack/admin
 `MenuItem::linkToRoute('restaurant_admin_floor')`, and add the
 `restaurant_today` widget.
 
-Then the schema: `bin/console make:migration`, `doctrine:migrations:migrate`.
+Then the schema: with Doctrine `bin/console make:migration`, `doctrine:migrations:migrate`; with omnibridge/eloquent
+`bin/console omnibridge:schema:create`, then `omnibridge:schema:update --force` after an upgrade. The entities' `#[PreUpdate]`
+stamps run on either.
 The site needs `framework.lock` (symfony/lock) and a mailer.
 
 ## Configuration

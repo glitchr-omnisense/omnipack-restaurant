@@ -3,7 +3,6 @@
 namespace Base\Restaurant\Entity\Order;
 
 use Base\Database\Type\Utc;
-use Base\Database\Type\UtcDateTimeImmutableType;
 use Base\Restaurant\Entity\Table;
 use Base\Restaurant\Enum\Station;
 use Base\Restaurant\Enum\TicketChannel;
@@ -80,27 +79,27 @@ class Ticket
     #[ORM\Column(type: 'integer', nullable: true)]
     private ?int $paid = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME)]
+    #[ORM\Column(type: 'utc_datetime_immutable')]
     private \DateTimeImmutable $createdAt;
 
     /** A platform's order not answered by then is refused by the platform */
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME, nullable: true)]
+    #[ORM\Column(type: 'utc_datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $acceptBy = null;
 
     /** When the courier or the customer comes for it */
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME, nullable: true)]
+    #[ORM\Column(type: 'utc_datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $pickupAt = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME, nullable: true)]
+    #[ORM\Column(type: 'utc_datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $acceptedAt = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME, nullable: true)]
+    #[ORM\Column(type: 'utc_datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $readyAt = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME, nullable: true)]
+    #[ORM\Column(type: 'utc_datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $servedAt = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME)]
+    #[ORM\Column(type: 'utc_datetime_immutable')]
     private \DateTimeImmutable $updatedAt;
 
     public function __construct(TicketChannel $channel = TicketChannel::TABLE, ?string $platform = null)

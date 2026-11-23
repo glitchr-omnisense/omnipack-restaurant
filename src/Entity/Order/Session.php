@@ -3,7 +3,6 @@
 namespace Base\Restaurant\Entity\Order;
 
 use Base\Database\Type\Utc;
-use Base\Database\Type\UtcDateTimeImmutableType;
 use Base\Restaurant\Entity\Reservation;
 use Base\Restaurant\Entity\Table;
 use Base\Restaurant\Enum\SessionStatus;
@@ -49,16 +48,16 @@ class Session
     #[ORM\OrderBy(['id' => 'ASC'])]
     private Collection $tickets;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME)]
+    #[ORM\Column(type: 'utc_datetime_immutable')]
     private \DateTimeImmutable $openedAt;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME, nullable: true)]
+    #[ORM\Column(type: 'utc_datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $waiterCalledAt = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME, nullable: true)]
+    #[ORM\Column(type: 'utc_datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $billRequestedAt = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME, nullable: true)]
+    #[ORM\Column(type: 'utc_datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $settledAt = null;
 
     /** "cash", "card", "online"...: how the bill was paid */
@@ -69,7 +68,7 @@ class Session
     #[ORM\Column(type: 'integer', nullable: true)]
     private ?int $settledAmount = null;
 
-    #[ORM\Column(type: UtcDateTimeImmutableType::NAME)]
+    #[ORM\Column(type: 'utc_datetime_immutable')]
     private \DateTimeImmutable $updatedAt;
 
     public function __construct(Table $table, ?int $covers = null)

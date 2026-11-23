@@ -16,8 +16,9 @@ composer require omnipack/restaurant
 
 The persistence bridge (omnibridge/doctrine or omnibridge/eloquent) is suggested, not required: the site picks one.
 
-Stable releases follow semantic versioning: this installs the latest 3.x, with omnisense/omnibase 7.0 or later
-on Symfony (omnibridge/symfony) and Doctrine ORM (DoctrineBundle), omnipack/admin and omnipack/marketplace. No `minimum-stability` setting is needed.
+Stable releases follow semantic versioning: this installs the latest 3.x, with omnisense/omnibase 7.2 or later
+on Symfony (omnibridge/symfony 3.2), omnipack/admin and omnipack/marketplace 4. No Doctrine package is required
+(since 3.1): with omnibridge/doctrine the site requires Doctrine's ORM and DoctrineBundle itself. No `minimum-stability` setting is needed.
 
 Under Symfony, register the bundle and its pages, then create its tables:
 
@@ -35,7 +36,8 @@ restaurant_controller:
 ```
 
 ```sh
-bin/console make:migration && bin/console doctrine:migrations:migrate
+bin/console make:migration && bin/console doctrine:migrations:migrate     # Doctrine
+bin/console omnibridge:schema:create                                      # omnibridge/eloquent (then omnibridge:schema:update --force)
 ```
 
 First use: in the back office, draw a room and its tables, add a meal service and a few dishes; each table's QR
