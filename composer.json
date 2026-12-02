@@ -23,7 +23,7 @@
         "php": "^8.2",
         "doctrine/collections": "^3.1",
         "omnibridge/symfony": "^3.2",
-        "omnipack/admin": "^2.0",
+        "omnipack/admin": "^2.2",
         "omnipack/marketplace": "^4.0",
         "omnisense/omnibase": "^7.2",
         "symfony/config": "^7.0|^8.0",

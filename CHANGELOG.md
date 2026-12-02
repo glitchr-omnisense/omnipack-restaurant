@@ -17,7 +17,7 @@ omnipack/marketplace 4.0).
 - `doctrine/orm` and `doctrine/doctrine-bundle` leave `require`; they stay in `require-dev` for the Doctrine half of
   the suite. A site on Doctrine requires them itself, with `omnibridge/doctrine`; one on Eloquent requires
   `omnibridge/eloquent`. `doctrine/collections` (the entities' collections, no ORM) is required;
-  `omnisense/omnibase` `^7.2`, `omnibridge/symfony` `^3.2`, `omnipack/marketplace` `^4.0`.
+  `omnisense/omnibase` `^7.2`, `omnibridge/symfony` `^3.2`, `omnipack/marketplace` `^4.0`, `omnipack/admin` `^2.2`.
 - The UTC moments' columns name their type by its name, `'utc_datetime_immutable'`, in place of
   `Base\Database\Type\UtcDateTimeImmutableType::NAME`: that class is omnibridge/doctrine's, and the entities could
   not be described where it is not installed (Reservation, Order\Session, Order\Ticket, PlatformEvent).
