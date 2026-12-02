@@ -9,9 +9,7 @@ parameters:
     paths:
         - src
     reportUnmatchedIgnoredErrors: false
-    # omnibridge/demo is a site's to install (omnisense/omnibase 7.4 moved the demonstration there): src/Demo's accounts are
-    # loaded only where it is installed; the job installs the bundle without it.
-    ignoreErrors:
-        -
-            message: '#Base\\Demo\\#'
-            path: src/Demo
+    # omnibridge/demo is a site's to install (omnisense/omnibase 7.4 moved the demonstration there): src/Demo's accounts
+    # implement its interface and are loaded only where it is installed; the job installs the bundle without it.
+    excludePaths:
+        - src/Demo
