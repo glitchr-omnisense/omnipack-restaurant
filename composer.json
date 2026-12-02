@@ -25,7 +25,7 @@
         "omnibridge/symfony": "^3.2",
         "omnipack/admin": "^2.0",
         "omnipack/marketplace": "^4.0",
-        "omnisense/omnibase": "^7.2|^8.0",
+        "omnisense/omnibase": "^7.2",
         "symfony/config": "^7.0|^8.0",
         "symfony/dependency-injection": "^7.0|^8.0",
         "symfony/form": "^7.0|^8.0",
@@ -52,7 +52,7 @@
         "omnibase/restaurant": "self.version"
     },
     "suggest": {
-        "omnibridge/demo": "Its demonstration accounts (src/Demo, one for each role of the trade), declared where omnibridge/demo is installed - omnibase 8.0 moved the demonstration out of the core; without it they are left out (config/services.php: interface_exists)",
+        "omnibridge/demo": "Its demonstration accounts (src/Demo, one for each role of the trade), declared where omnibridge/demo is installed - omnibase 7.4 moved the demonstration out of the core; without it they are left out (config/services.php: interface_exists)",
         "omnibridge/doctrine": "The persistence on Doctrine's ORM (base.persistence: doctrine): the bundle reads and writes through it",
         "omnibridge/eloquent": "The persistence on Illuminate's database (base.persistence: eloquent): the bundle reads and writes through it",
         "omnisense/omnifood": "The delivery and booking platforms (omnifood/ubereats, omnifood/deliveroo, omnifood/justeat, omnifood/thefork): their orders become tickets on the pass, their reservations join the book, the menu and the out-of-stock dishes are pushed to them.",
