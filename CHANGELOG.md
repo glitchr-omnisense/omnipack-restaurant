@@ -1,12 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- omnisense/omnibase 8.0 too (`^7.2|^8.0`), which moved the demonstration out of the core into omnibridge/demo: the
-  pack does not require it, it suggests it. Its demonstration accounts (`src/Demo`) are declared where the package is
-  installed and left out otherwise - `config/services.php` loads them only when `Base\Demo\DemoAccountProviderInterface`
-  exists, and Symfony never loads an excluded class -, so `composer remove omnibridge/demo` leaves the pack working.
-
 All notable changes to omnibase/restaurant. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versions [Semantic Versioning](https://semver.org/).
 
@@ -17,6 +10,10 @@ omnipack/marketplace 4.0).
 
 ### Changed
 
+- omnisense/omnibase 8.0 too (`^7.2|^8.0`), which moved the demonstration out of the core into omnibridge/demo: the
+  pack does not require it, it suggests it. Its demonstration accounts (`src/Demo`) are declared where the package is
+  installed and left out otherwise - `config/services.php` loads them only when `Base\Demo\DemoAccountProviderInterface`
+  exists, and Symfony never loads an excluded class -, so `composer remove omnibridge/demo` leaves the pack working.
 - `doctrine/orm` and `doctrine/doctrine-bundle` leave `require`; they stay in `require-dev` for the Doctrine half of
   the suite. A site on Doctrine requires them itself, with `omnibridge/doctrine`; one on Eloquent requires
   `omnibridge/eloquent`. `doctrine/collections` (the entities' collections, no ORM) is required;
